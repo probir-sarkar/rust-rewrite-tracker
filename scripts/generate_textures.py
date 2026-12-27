@@ -63,34 +63,47 @@ def rust_svg(name: str, w: int, h: int, seed: int, layers: list[dict]) -> str:
 
 
 def crack_svg(name: str, w: int, h: int, seed: int) -> str:
-    """A jagged crack in metal: dark fissure with a thin light chamfer offset."""
+    """A jagged crack in metal: stroked fissure lines with branches and a highlight."""
     rng = random.Random(seed)
-    x = w * 0.05
-    top, bottom = [], []
-    while x < w * 0.97:
-        step = w * (0.04 + rng.random() * 0.08)
-        y = h * 0.5 + (rng.random() - 0.5) * h * 0.55
-        top.append((x, y))
-        bottom.append((x, y + 1.4 + rng.random() * 1.6))
-        # occasional branch
-        x += step
-    pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in top)
-    bts = " ".join(f"{px:.1f},{py:.1f}" for px, py in bottom)
-    d = f"M {pts} L {bts[::-1]} Z"
-    branch_start = top[len(top) // 3]
-    branch = (
-        f"M {branch_start[0]:.1f},{branch_start[1]:.1f} "
-        f"l {w * 0.12:.1f},{-h * (0.2 + rng.random() * 0.2):.1f} "
-        f"l {w * 0.08:.1f},{-h * 0.1:.1f}"
-    )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">'
-        f'<path d="{d}" fill="#0c0805"/>'
-        f'<path d="{branch}" fill="none" stroke="#0c0805" stroke-width="2.2" stroke-linejoin="round"/>'
-        f'<path d="{branch}" fill="none" stroke="#5b4a3a" stroke-width="0.7" '
-        f'transform="translate(1.2,-0.8)" opacity="0.5"/>'
-        f"</svg>"
-    )
+
+    def jagged(x0: float, y0: float, direction: float, steps: int, length: float):
+        pts = [(x0, y0)]
+        x, y = x0, y0
+        for _ in range(steps):
+            a = direction + (rng.random() - 0.5) * 1.1
+            x += math.cos(a) * length
+            y += math.sin(a) * length * 0.35
+            pts.append((x, y))
+        return pts
+
+    mid_y = h * 0.5
+    main = jagged(w * 0.03, mid_y, 0.12, 9, w * 0.11)
+    main_d = "M " + " L ".join(f"{px:.1f},{py:.1f}" for px, py in main)
+
+    # branches springing off two points of the main fissure
+    b1_start = main[3]
+    b2_start = main[6]
+    b1 = jagged(b1_start[0], b1_start[1], -0.9, 3, w * 0.07)
+    b2 = jagged(b2_start[0], b2_start[1], 0.95, 3, w * 0.06)
+    b1_d = "M " + " L ".join(f"{px:.1f},{py:.1f}" for px, py in b1)
+    b2_d = "M " + " L ".join(f"{px:.1f},{py:.1f}" for px, py in b2)
+
+    def layer(d: str, color: str, width: str, extra: str = "") -> str:
+        return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" '
+                f'stroke-linejoin="round" stroke-linecap="round"{extra}/>')
+
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">']
+    # light chamfer catching the light, slightly offset from the dark fissure
+    out.append(layer(main_d, "#b9a98f", "3.2", ' transform="translate(1.4,-1.1)" opacity="0.6"'))
+    out.append(layer(b1_d, "#b9a98f", "1.8", ' transform="translate(1.2,-0.9)" opacity="0.5"'))
+    out.append(layer(b2_d, "#b9a98f", "1.6", ' transform="translate(1.2,-0.9)" opacity="0.5"'))
+    # the dark fissures
+    out.append(layer(main_d, "#33241788", "3.4"))
+    out.append(layer(main_d, "#241a12", "1.8"))
+    out.append(layer(b1_d, "#241a12", "1.5"))
+    out.append(layer(b2_d, "#241a12", "1.4"))
+    out.append("</svg>")
+    return "".join(out)
 
 
 def gear_svg(seed: int) -> str:
