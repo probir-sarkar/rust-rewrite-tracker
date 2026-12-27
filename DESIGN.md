@@ -24,11 +24,11 @@ page.
 
 | Token | Value | Role |
 |---|---|---|
-| `--bg` | `#f1e9dd` | Warm parchment — the board itself, kept light for contrast |
-| `--ink` | `#241a12` | near-black brown text, >13:1 contrast on the board |
-| `--muted` | `#6f6354` | Dusty labels and metadata, AA at body sizes |
+| `--bg` | `#fcfbf8` | Near-white warm board — maximum contrast for the data |
+| `--ink` | `#241a12` | near-black brown text, >14:1 contrast on the board |
+| `--muted` | `#635a4e` | Dusty labels and metadata, AA at body sizes |
 | `--accent` | `#a63c0a` | Deep oxide orange — links, replaced-software names |
-| `--plate` / `--plate-edge` | `#faf4ea` / `#cbb99e` | Card metal and its machined edge |
+| `--plate` / `--plate-edge` | `#ffffff` / `#d6cbb8` | Card metal and its machined edge |
 
 Status colours are darkened oxide treatments, one hue per state, all meeting
 AA contrast on the light plates:
