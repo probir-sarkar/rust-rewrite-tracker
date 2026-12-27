@@ -314,12 +314,17 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     text-transform: uppercase;
     letter-spacing: 0.01em;
     margin-top: 12px;
-    background: linear-gradient(rgba(36, 26, 18, 0.18), rgba(36, 26, 18, 0.28)),
+    /* solid dark rust — guaranteed contrast; the faint texture ride-along
+       is a hint, not the fill */
+    color: #4a1d05;
+    background:
+      linear-gradient(rgba(74, 29, 5, 0.82), rgba(36, 26, 18, 0.9)),
       url("/textures/rust-3.svg") center / cover;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.5));
+    text-shadow: none;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.65));
   }
   .tagline {
     margin-top: 16px;
@@ -330,10 +335,10 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
   }
   .seam {
     display: block;
-    width: min(420px, 90%);
+    width: min(360px, 82%);
     height: auto;
     margin-top: 18px;
-    opacity: 0.9;
+    opacity: 0.85;
   }
   .stats {
     margin-top: 14px;
