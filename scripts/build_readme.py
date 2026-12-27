@@ -42,15 +42,10 @@ def main() -> None:
     lines.append("# Rust Rewrite Tracker")
     lines.append("")
     lines.append(
-        "A curated, evidence-linked tracker of real software being rewritten in Rust — "
-        "from GNU coreutils and the Windows kernel to NGINX proxies and `cat`."
-    )
-    lines.append("")
-    lines.append(
-        "The wave of Rust rewrites generates a lot of headlines and very few receipts. "
-        "This repo tracks the ones that actually exist: each entry names what is being "
-        "replaced, where the work stands, and links to primary evidence — an announcement, "
-        "a release note, or the project itself. Nothing is listed on reputation alone."
+        "A list of real software being rewritten in Rust — from GNU coreutils and the "
+        "Windows kernel to NGINX proxies and `cat`. Every entry names what it replaces, "
+        "where the work stands, and links to a primary source. Nothing is listed on "
+        "reputation alone."
     )
     lines.append("")
     lines.append(f"**{len(ENTRIES)} tracked rewrites** · last updated {META['updated']}")
@@ -94,10 +89,10 @@ def main() -> None:
     lines.append("")
     lines.append(
         "- A **rewrite** reimplements software that already exists in another language "
-        "and is intended to take its place (fish 4, sudo-rs, Pingora)."
+        "and is meant to take its place (fish 4, sudo-rs, Pingora)."
     )
-    lines.append("- **Partial adoption** counts when an organisation moves real components "
-    "of a larger system to Rust (Windows kernel, Chromium, the Linux kernel itself).")
+    lines.append("- **Partial adoption** counts when a big system moves to Rust piece by "
+    "piece (Windows kernel, Chromium, the Linux kernel itself).")
     lines.append("- New tools written in Rust from scratch do **not** count unless they are "
     "explicit replacements for an existing command (ripgrep counts; Zed does not).")
     lines.append("- Every entry needs at least one primary source: the project's own "

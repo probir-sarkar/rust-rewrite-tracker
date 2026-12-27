@@ -78,7 +78,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     <header>
       <p class="plate-no">RRT · OXIDE SERIES · {tracker.updated}</p>
       <h1>Rust Rewrite<br />Tracker</h1>
-      <p class="tagline">Every entry on this board is a patch welded over old metal — a real piece of software being rewritten in Rust. Rivets included. Excuses not.</p>
+      <p class="tagline">Real software being rewritten in Rust — one board, one entry per rewrite, and a primary source for every claim.</p>
       <img class="seam" src="/textures/crack-1.svg" alt="" />
       <p class="stats">
         {total} patches on the board ·
@@ -130,8 +130,8 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
         <h2>What counts as a rewrite</h2>
         <ul>
           <li>A <strong>rewrite</strong> reimplements existing software in Rust and is meant to take its place (fish 4, sudo-rs, Pingora).</li>
-          <li><strong>Partial adoption</strong> counts when real components of a large system move to Rust (Windows kernel, Chromium, the Linux kernel itself).</li>
-          <li>New Rust-native tools do not count unless they are explicit replacements (ripgrep counts; Zed does not).</li>
+          <li><strong>Partial adoption</strong> counts when a big system moves to Rust piece by piece (Windows kernel, Chromium, the Linux kernel itself).</li>
+          <li>New Rust tools do not count unless they replace an existing one (ripgrep counts; Zed does not).</li>
         </ul>
         <h2>Status legend</h2>
         <ul>
@@ -140,12 +140,12 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
           ))}
         </ul>
         <p class="contribute">
-          Found a patch missing from the board?
+          Something missing from the board?
           <a
             href="https://github.com/probir-sarkar/rust-rewrite-tracker/blob/main/CONTRIBUTING.md"
             target="_blank"
-            rel="noopener">read the evidence bar, then weld one on</a
-          >. Every entry needs a primary source — no receipt, no rivets.
+            rel="noopener">read CONTRIBUTING.md and send a pull request</a
+          >. Every entry needs a primary source.
         </p>
       </section>
     </main>
