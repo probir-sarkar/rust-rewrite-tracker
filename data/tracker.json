@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "updated": "2026-12-27",
+  "statuses": {
+    "shipped": "The Rust implementation is the default, replacing the incumbent for users of a major distribution or product.",
+    "production": "The Rust rewrite serves production traffic or data at the organisation that owned the original.",
+    "partial": "Component-level Rust adoption inside a larger system that is not otherwise being rewritten.",
+    "in-progress": "An organised initiative with published releases that has not yet replaced the incumbent anywhere by default.",
+    "community": "A widely used community replacement with no incumbent organisation behind it."
+  },
+  "entries": [
+    {
+      "id": "uutils-coreutils",
+      "name": "uutils Coreutils",
+      "replaces": "GNU Coreutils",
+      "domain": "os",
+      "status": "shipped",
+      "since": 2025,
+      "org": "uutils project / Canonical",
+      "repo": "https://github.com/uutils/coreutils",
+      "evidence": [
+        "https://ubuntu.com/os/docs/latest/reference/system-utilities/sudo-rs",
+        "https://discourse.ubuntu.com/t/ubuntu-25-10-foundations-edition-what-s-coming-and-what-s-next/68147"
+      ],
+      "note": "Default coreutils provider in Ubuntu 25.10. A few commands (cp, mv, rm and others) stayed on GNU in 25.10 and 26.04 LTS for compatibility; Ubuntu 26.10 completed the switch. GNU Coreutils remains available as an alternative provider."
+    },
+    {
+      "id": "sudo-rs",
+      "name": "sudo-rs",
+      "replaces": "sudo (sudo.ws)",
+      "domain": "os",
+      "status": "shipped",
+      "since": 2025,
+      "org": "Trifecta Tech Foundation / Canonical",
+      "repo": "https://github.com/trifectatechfoundation/sudo-rs",
+      "evidence": [
+        "https://discourse.ubuntu.com/t/adopting-sudo-rs-by-default-in-ubuntu-25-10/60583",
+        "https://ubuntu.com/os/docs/latest/reference/system-utilities/sudo-rs"
+      ],
+      "note": "First major Linux distribution to ship a memory-safe sudo as the default. Deliberately omits niche features of the original; sudo.ws remains installable and supported alongside it."
+    },
+    {
+      "id": "stylo",
+      "name": "Stylo (Quantum CSS)",
+      "replaces": "Gecko's C++ CSS engine",
+      "domain": "os",
+      "status": "shipped",
+      "since": 2017,
+      "org": "Mozilla",
+      "repo": "https://github.com/servo/servo",
+      "evidence": [
+        "https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/"
+      ],
+      "note": "The first major browser component written in Rust to ship to a mainstream audience, in Firefox 57. Born in Servo, integrated into Gecko, and the proof of concept for the whole memory-safety-in-browsers effort."
+    },
+    {
+      "id": "loupe",
+      "name": "Loupe (and glycin)",
+      "replaces": "Eye of GNOME",
+      "domain": "os",
+      "status": "shipped",
+      "since": 2023,
+      "org": "GNOME",
+      "repo": "https://apps.gnome.org/Loupe/",
+      "evidence": [
+        "https://blogs.gnome.org/sophieh/2023/08/30/viewing-images-in-gnome-loupe-and-glycin/"
+      ],
+      "note": "GNOME's default image viewer since GNOME 45 (September 2023), written in Rust with image decoding sandboxed in the glycin library, whose decoders are largely Rust as well."
+    },
+    {
+      "id": "fish-4",
+      "name": "fish 4",
+      "replaces": "fish's own C++ core",
+      "domain": "os",
+      "status": "shipped",
+      "since": 2025,
+      "org": "fish-shell project",
+      "repo": "https://github.com/fish-shell/fish-shell",
+      "evidence": [
+        "https://fishshell.com/blog/new-in-40"
+      ],
+      "note": "The friendly interactive shell ported entirely from C++ to Rust and released as fish 4.0 on 27 February 2025, after roughly 2,700 commits by more than 200 people."
+    },
+    {
+      "id": "rust-for-linux",
+      "name": "Rust in the Linux kernel",
+      "replaces": "C-only kernel development (adoption, not a rewrite)",
+      "domain": "os",
+      "status": "partial",
+      "since": 2022,
+      "org": "Rust for Linux",
+      "repo": "https://github.com/Rust-for-Linux/linux",
+      "evidence": [
+        "https://rust-for-linux.com/",
+        "https://www.theregister.com/software/2022/10/05/linux-61-rust-to-hit-mainline-kernel/705941"
+      ],
+      "note": "Rust support merged into mainline in Linux 6.1 (December 2022). Real drivers now in tree include NVIDIA's nova-core and the Android Binder IPC driver; measured first-party Rust reached about 64,000 lines by v7.4-rc2, roughly 0.2% of the kernel."
+    },
+    {
+      "id": "android-rust",
+      "name": "Rust in Android",
+      "replaces": "C/C++ for new Android native code",
+      "domain": "os",
+      "status": "partial",
+      "since": 2021,
+      "org": "Google",
+      "repo": "https://source.android.com/docs/security/memory-safety",
+      "evidence": [
+        "https://source.android.com/docs/security/memory-safety"
+      ],
+      "note": "Google's policy since 2021 is that new native code in AOSP is written in Rust. Google reports the share of Android vulnerabilities that are memory-safety bugs falling from 76% in 2019 to 24% in 2024 as Rust adoption grew."
+    },
+    {
+      "id": "windows-kernel-rust",
+      "name": "Rust in the Windows kernel",
+      "replaces": "C/C++ kernel components (win32k GDI regions, DirectWriteCore)",
+      "domain": "os",
+      "status": "partial",
+      "since": 2023,
+      "org": "Microsoft",
+      "repo": "https://microsoft.github.io/windows-docs-rs/doc/windows/",
+      "evidence": [
+        "https://blogs.windows.com/windows-insider/2023/07/12/announcing-windows-11-insider-preview-build-25905/"
+      ],
+      "note": "win32kbase_rs.sys, a Rust implementation of Win32k GDI regions, first shipped in Insider Preview Build 25905 (July 2023) and ships in Windows 11 today. DWriteCore, the text-shaping engine, was ported from C++ in a separate user-mode effort."
+    },
+    {
+      "id": "chromium-rust",
+      "name": "Rust in Chromium",
+      "replaces": "C++ libraries inside Chrome",
+      "domain": "os",
+      "status": "partial",
+      "since": 2023,
+      "org": "Google",
+      "repo": "https://source.chromium.org/chromium/chromium/src",
+      "evidence": [
+        "https://www.chromium.org/Home/chromium-security/memory-safety/"
+      ],
+      "note": "Chromium began shipping Rust libraries in production builds in 2023, starting with a Rust QR code generator, using tools that let Rust interoperate with the existing C++ tree."
+    },
+    {
+      "id": "pingora",
+      "name": "Pingora",
+      "replaces": "NGINX at Cloudflare",
+      "domain": "infra",
+      "status": "production",
+      "since": 2022,
+      "org": "Cloudflare",
+      "repo": "https://github.com/cloudflare/pingora",
+      "evidence": [
+        "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
+        "https://blog.cloudflare.com/pingora-open-source"
+      ],
+      "note": "Rust proxy framework serving over a trillion requests a day at Cloudflare with roughly a third of the CPU and memory of the NGINX infrastructure it replaced. Open sourced under Apache 2.0 in 2024."
+    },
+    {
+      "id": "discord-readstates",
+      "name": "Discord Read States",
+      "replaces": "Go service at Discord",
+      "domain": "infra",
+      "status": "production",
+      "since": 2020,
+      "org": "Discord",
+      "repo": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
+      "evidence": [
+        "https://discord.com/blog/why-discord-is-switching-from-go-to-rust"
+      ],
+      "note": "Discord's Read States service was rewritten from Go to Rust after garbage-collection pauses and latency spikes; the Rust version eliminated the large-timestamp spikes and cut memory use dramatically."
+    },
+    {
+      "id": "figma-multiplayer",
+      "name": "Figma multiplayer server (hot path)",
+      "replaces": "TypeScript multiplayer server core",
+      "domain": "infra",
+      "status": "production",
+      "since": 2018,
+      "org": "Figma",
+      "repo": "https://www.figma.com/blog/rust-in-production-at-figma/",
+      "evidence": [
+        "https://www.figma.com/blog/rust-in-production-at-figma/"
+      ],
+      "note": "Figma rewrote the performance-sensitive core of its multiplayer editing server from TypeScript to Rust in 2018, improving serialization more than tenfold. The network layer stayed in Node.js."
+    },
+    {
+      "id": "sapling-mononoke",
+      "name": "Sapling and Mononoke",
+      "replaces": "Mercurial version control at Meta",
+      "domain": "infra",
+      "status": "production",
+      "since": 2022,
+      "org": "Meta",
+      "repo": "https://github.com/facebook/sapling",
+      "evidence": [
+        "https://github.com/facebook/sapling"
+      ],
+      "note": "Meta's source control stack: the Sapling client (open sourced 2022) and the Mononoke server that serves Meta's multi-million-file Mercurial repository are built in Rust."
+    },
+    {
+      "id": "rustls",
+      "name": "rustls",
+      "replaces": "OpenSSL (TLS) for projects that adopt it",
+      "domain": "security",
+      "status": "community",
+      "since": 2016,
+      "org": "rustls project / ISRG",
+      "repo": "https://github.com/rustls/rustls",
+      "evidence": [
+        "https://github.com/rustls/rustls"
+      ],
+      "note": "A TLS library in Rust, maintained with ISRG (Prossimo) support since 2022, used as the TLS backend in a growing set of tools that previously linked OpenSSL."
+    },
+    {
+      "id": "river",
+      "name": "River",
+      "replaces": "NGINX (drop-in reverse proxy)",
+      "domain": "security",
+      "status": "in-progress",
+      "since": 2024,
+      "org": "ISRG Prossimo, with Cloudflare, Shopify and Chainguard",
+      "repo": "https://github.com/memorysafety/river",
+      "evidence": [
+        "https://github.com/memorysafety/river"
+      ],
+      "note": "A configurable, NGINX-replacing reverse proxy built on Pingora, developed with ISRG's Prossimo project to bring memory-safe proxies to critical infrastructure."
+    },
+    {
+      "id": "ntpd-rs",
+      "name": "ntpd-rs",
+      "replaces": "legacy NTP daemons",
+      "domain": "security",
+      "status": "in-progress",
+      "since": 2023,
+      "org": "Project Pendulum / ISRG Prossimo",
+      "repo": "https://github.com/pendulum-project/ntpd-rs",
+      "evidence": [
+        "https://github.com/pendulum-project/ntpd-rs"
+      ],
+      "note": "A memory-safe NTP implementation from ISRG's Prossimo initiative, developed by the Pendulum project, targeting the network time infrastructure the internet depends on."
+    },
+    {
+      "id": "arti",
+      "name": "Arti",
+      "replaces": "Tor's C implementation",
+      "domain": "security",
+      "status": "in-progress",
+      "since": 2021,
+      "org": "The Tor Project",
+      "repo": "https://gitlab.torproject.org/tpo/core/arti",
+      "evidence": [
+        "https://gitlab.torproject.org/tpo/core/arti"
+      ],
+      "note": "The Tor Project's official rewrite of Tor in Rust. Arti 1.0.0 was announced in 2022 and development continues toward replacing the C codebase in production."
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "replaces": "grep",
+      "domain": "cli",
+      "status": "community",
+      "since": 2016,
+      "org": "BurntSushi",
+      "repo": "https://github.com/BurntSushi/ripgrep",
+      "evidence": [
+        "https://github.com/BurntSushi/ripgrep"
+      ],
+      "note": "The most cited Rust CLI replacement: recursive search that respects .gitignore, with speed from parallelism and Rust's regex engine."
+    },
+    {
+      "id": "bat",
+      "name": "bat",
+      "replaces": "cat",
+      "domain": "cli",
+      "status": "community",
+      "since": 2018,
+      "org": "sharkdp",
+      "repo": "https://github.com/sharkdp/bat",
+      "evidence": [
+        "https://github.com/sharkdp/bat"
+      ],
+      "note": "A cat clone with syntax highlighting and git integration; one of the gateway tools that introduced most developers to the Rust CLI wave."
+    },
+    {
+      "id": "eza",
+      "name": "eza",
+      "replaces": "ls (and the unmaintained exa)",
+      "domain": "cli",
+      "status": "community",
+      "since": 2023,
+      "org": "eza-community",
+      "repo": "https://github.com/eza-community/eza",
+      "evidence": [
+        "https://github.com/eza-community/eza"
+      ],
+      "note": "Community-maintained successor to exa, the Rust rewrite of ls, after exa's original author stopped maintaining it."
+    },
+    {
+      "id": "zoxide",
+      "name": "zoxide",
+      "replaces": "cd (and z / z.lua)",
+      "domain": "cli",
+      "status": "community",
+      "since": 2020,
+      "org": "ajeetdsouza",
+      "repo": "https://github.com/ajeetdsouza/zoxide",
+      "evidence": [
+        "https://github.com/ajeetdsouza/zoxide"
+      ],
+      "note": "A smarter cd that learns which directories you use; the standard Rust replacement for the z family of directory-jumpers."
+    },
+    {
+      "id": "procs",
+      "name": "procs",
+      "replaces": "ps",
+      "domain": "cli",
+      "status": "community",
+      "since": 2019,
+      "org": "dalance",
+      "repo": "https://github.com/dalance/procs",
+      "evidence": [
+        "https://github.com/dalance/procs"
+      ],
+      "note": "A modern replacement for ps with coloured, searchable output, written in Rust."
+    }
+  ]
+}

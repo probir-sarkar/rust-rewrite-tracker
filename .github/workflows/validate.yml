@@ -1,0 +1,52 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate tracker data
+        run: python3 scripts/validate.py
+
+      - name: Check README is up to date
+        run: |
+          python3 scripts/build_readme.py
+          git diff --exit-code README.md || {
+            echo "::error::README.md is stale — run scripts/build_readme.py after editing data/tracker.json"
+            exit 1
+          }
+
+      - name: Check every link answers
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys, time
+          from pathlib import Path
+
+          data = json.loads(Path("data/tracker.json").read_text())
+          urls = sorted({u for e in data["entries"] for u in [e["repo"], *e["evidence"]]})
+          failed = []
+          for u in urls:
+              r = subprocess.run(
+                  ["curl", "-sL", "-o", "/dev/null", "-w", "%{http_code}",
+                   "-A", "Mozilla/5.0 (X11; Linux x86_64) rust-rewrite-tracker-linkcheck",
+                   "--max-time", "30", u],
+                  capture_output=True, text=True)
+              code = r.stdout.strip()
+              print(f"{code} {u}")
+              if code in ("404", "410"):
+                  failed.append(u)
+              time.sleep(0.5)
+          if failed:
+              print("::error::dead links (404/410):", ", ".join(failed))
+              sys.exit(1)
+          print(f"OK: {len(urls)} links checked, no 404/410.")
+          EOF
