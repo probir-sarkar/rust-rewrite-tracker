@@ -8,6 +8,8 @@ The wave of Rust rewrites generates a lot of headlines and very few receipts. Th
 
 5 shipped | 4 production | 4 partial | 3 in-progress | 6 community
 
+**Live site:** [https://rust-rewrite-tracker.probir.workers.dev](https://rust-rewrite-tracker.probir.workers.dev) — served as static assets on Cloudflare Workers, rebuilt from the same data file.
+
 ## Status legend
 
 - **shipped** — The Rust implementation is the default, replacing the incumbent for users of a major distribution or product.
@@ -89,13 +91,21 @@ The wave of Rust rewrites generates a lot of headlines and very few receipts. Th
 
 ## Keeping it fresh
 
-`data/tracker.json` is the single source of truth. To add or update an entry:
+`data/tracker.json` is the single source of truth — it feeds the README, the Astro site, and CI. To add or update an entry:
 
 1. Edit `data/tracker.json`.
 2. Run `python3 scripts/validate.py`.
-3. Run `python3 scripts/build_readme.py` and commit the regenerated README.
+3. Push. CI regenerates this README automatically, checks every link, and proves the site still builds.
 
-CI re-runs both steps and fails on a stale README.
+Hand-edits to this README get overwritten by the `build-readme` workflow.
+
+## Build and deploy the site
+
+```bash
+npm install
+npm run build        # Astro static build -> dist/
+bunx wrangler deploy # serves dist/ as static assets on Cloudflare Workers
+```
 
 ## Contributing
 

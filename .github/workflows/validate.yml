@@ -1,8 +1,13 @@
-name: validate
+name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   validate:
@@ -17,15 +22,35 @@ jobs:
       - name: Validate tracker data
         run: python3 scripts/validate.py
 
-      - name: Check README is up to date
-        run: |
-          python3 scripts/build_readme.py
-          git diff --exit-code README.md || {
-            echo "::error::README.md is stale — run scripts/build_readme.py after editing data/tracker.json"
-            exit 1
-          }
+  build-readme:
+    # Regenerate README.md from data/tracker.json and push it back if it changed.
+    # Hand-edits to README.md are pointless — this job overwrites it from the data.
+    runs-on: ubuntu-latest
+    needs: validate
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
 
-      - name: Check every link answers
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build README.md from tracker data
+        run: python3 scripts/build_readme.py
+
+      - name: Commit regenerated README
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "ci: rebuild README.md from data/tracker.json"
+          file_pattern: README.md
+
+  link-check:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check every tracker link answers
         run: |
           python3 - <<'EOF'
           import json, subprocess, sys, time
@@ -50,3 +75,20 @@ jobs:
               sys.exit(1)
           print(f"OK: {len(urls)} links checked, no 404/410.")
           EOF
+
+  build-site:
+    # Prove the Astro site still builds from the data on every change.
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build Astro site
+        run: npm run build

@@ -12,6 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_URL = "https://rust-rewrite-tracker.probir.workers.dev"
 DATA = json.loads((ROOT / "data" / "tracker.json").read_text(encoding="utf-8"))
 
 DOMAIN_TITLES = {
@@ -51,6 +52,11 @@ def main() -> None:
     lines.append(f"**{len(DATA['entries'])} tracked rewrites** · last updated {DATA['updated']}")
     lines.append("")
     lines.append(" | ".join(f"{counts[s]} {s}" for s in STATUS_ORDER))
+    lines.append("")
+    lines.append(
+        f"**Live site:** [{SITE_URL}]({SITE_URL}) — served as static assets on Cloudflare "
+        "Workers, rebuilt from the same data file."
+    )
     lines.append("")
     lines.append("## Status legend")
     lines.append("")
@@ -96,13 +102,25 @@ def main() -> None:
     lines.append("## Keeping it fresh")
     lines.append("")
     lines.append(
-        "`data/tracker.json` is the single source of truth. To add or update an entry:\n"
+        "`data/tracker.json` is the single source of truth — it feeds the README, "
+        "the Astro site, and CI. To add or update an entry:\n"
         "\n"
         "1. Edit `data/tracker.json`.\n"
         "2. Run `python3 scripts/validate.py`.\n"
-        "3. Run `python3 scripts/build_readme.py` and commit the regenerated README.\n"
+        "3. Push. CI regenerates this README automatically, checks every link, "
+        "and proves the site still builds.\n"
         "\n"
-        "CI re-runs both steps and fails on a stale README."
+        "Hand-edits to this README get overwritten by the `build-readme` workflow."
+    )
+    lines.append("")
+    lines.append("## Build and deploy the site")
+    lines.append("")
+    lines.append(
+        "```bash\n"
+        "npm install\n"
+        "npm run build        # Astro static build -> dist/\n"
+        "bunx wrangler deploy # serves dist/ as static assets on Cloudflare Workers\n"
+        "```"
     )
     lines.append("")
     lines.append("## Contributing")
