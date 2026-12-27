@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "updated": "2026-12-27",
+  "statuses": {
+    "shipped": "The Rust implementation is the default, replacing the incumbent for users of a major distribution or product.",
+    "production": "The Rust rewrite serves production traffic or data at the organisation that owned the original.",
+    "partial": "Component-level Rust adoption inside a larger system that is not otherwise being rewritten.",
+    "in-progress": "An organised initiative with published releases that has not yet replaced the incumbent anywhere by default.",
+    "community": "A widely used community replacement with no incumbent organisation behind it."
+  }
+}

@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Generate README.md from data/tracker.json.
+"""Generate README.md from data/tracker.jsonl + data/meta.json.
 
-The JSON file is the single source of truth. After editing it, run:
-
-    python3 scripts/build_readme.py
-
-and commit the regenerated README.md. CI fails if the README is stale.
+The JSONL file is the single source of truth (one entry per line). CI
+regenerates this README automatically on every push — hand-edits get
+overwritten by the build-readme workflow.
 """
 import json
 from collections import defaultdict
@@ -13,7 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://rust-rewrite-tracker.probir.workers.dev"
-DATA = json.loads((ROOT / "data" / "tracker.json").read_text(encoding="utf-8"))
+META = json.loads((ROOT / "data" / "meta.json").read_text(encoding="utf-8"))
+ENTRIES = [
+    json.loads(line)
+    for line in (ROOT / "data" / "tracker.jsonl").read_text(encoding="utf-8").splitlines()
+    if line.strip()
+]
+STATUSES_LEGEND = META["statuses"]
 
 DOMAIN_TITLES = {
     "os": "Operating systems, distros and desktops",
@@ -31,7 +35,7 @@ def link(url: str, text: str) -> str:
 
 def main() -> None:
     counts = defaultdict(int)
-    for e in DATA["entries"]:
+    for e in ENTRIES:
         counts[e["status"]] += 1
 
     lines = []
@@ -49,7 +53,7 @@ def main() -> None:
         "a release note, or the project itself. Nothing is listed on reputation alone."
     )
     lines.append("")
-    lines.append(f"**{len(DATA['entries'])} tracked rewrites** · last updated {DATA['updated']}")
+    lines.append(f"**{len(ENTRIES)} tracked rewrites** · last updated {META['updated']}")
     lines.append("")
     lines.append(" | ".join(f"{counts[s]} {s}" for s in STATUS_ORDER))
     lines.append("")
@@ -60,12 +64,12 @@ def main() -> None:
     lines.append("")
     lines.append("## Status legend")
     lines.append("")
-    for status, meaning in DATA["statuses"].items():
+    for status, meaning in STATUSES_LEGEND.items():
         lines.append(f"- **{status}** — {meaning}")
     lines.append("")
 
     by_domain = defaultdict(list)
-    for e in sorted(DATA["entries"], key=lambda e: (-e["since"], e["name"].lower())):
+    for e in sorted(ENTRIES, key=lambda e: (-e["since"], e["name"].lower())):
         by_domain[e["domain"]].append(e)
 
     for domain in DOMAIN_ORDER:
@@ -102,10 +106,11 @@ def main() -> None:
     lines.append("## Keeping it fresh")
     lines.append("")
     lines.append(
-        "`data/tracker.json` is the single source of truth — it feeds the README, "
-        "the Astro site, and CI. To add or update an entry:\n"
+        "`data/tracker.jsonl` is the single source of truth — one entry per line, "
+        "with the status legend in `data/meta.json`. It feeds the README, the Astro "
+        "site, and CI. To add or update an entry:\n"
         "\n"
-        "1. Edit `data/tracker.json`.\n"
+        "1. Edit `data/tracker.jsonl` (append a line for a new rewrite).\n"
         "2. Run `python3 scripts/validate.py`.\n"
         "3. Push. CI regenerates this README automatically, checks every link, "
         "and proves the site still builds.\n"
@@ -142,7 +147,7 @@ def main() -> None:
     lines.append("")
 
     (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"README.md generated from {len(DATA['entries'])} entries.")
+    print(f"README.md generated from {len(ENTRIES)} entries.")
 
 
 if __name__ == "__main__":

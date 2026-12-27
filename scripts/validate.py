@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Validate data/tracker.json against the tracker's schema.
+"""Validate data/tracker.jsonl against the tracker's schema.
 
-Checks:
-- required fields on every entry
-- allowed status values and domains
-- well-formed URLs on repo and evidence fields
-- unique ids, years in a sane range
-Exit code 0 = clean, 1 = problems.
+Data lives as JSONL — one entry per line — plus data/meta.json for the
+version, last-updated date and status legend. One entry per line means git
+diffs show exactly which rewrite changed, and this validator can name the
+offending line number.
+
+Checks: required fields, allowed statuses/domains, well-formed URLs, unique
+ids, sane years. Exit code 0 = clean, 1 = problems.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = ["id", "name", "replaces", "domain", "status", "since", "org", "repo", "evidence", "note"]
 STATUSES = {"shipped", "production", "partial", "in-progress", "community"}
 DOMAINS = {"os", "infra", "security", "cli"}
@@ -20,19 +22,28 @@ URL_RE = re.compile(r"^https?://[^\s]+$")
 
 
 def main() -> int:
-    path = Path(__file__).resolve().parent.parent / "data" / "tracker.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
     problems = []
 
-    for key in ("version", "updated", "statuses", "entries"):
-        if key not in data:
-            problems.append(f"missing top-level key: {key}")
-    if set(data.get("statuses", {})) != STATUSES:
-        problems.append("statuses legend must define exactly: " + ", ".join(sorted(STATUSES)))
+    meta = json.loads((ROOT / "data" / "meta.json").read_text(encoding="utf-8"))
+    for key in ("version", "updated", "statuses"):
+        if key not in meta:
+            problems.append(f"meta.json: missing key {key}")
+    if set(meta.get("statuses", {})) != STATUSES:
+        problems.append("meta.json: statuses legend must define exactly: " + ", ".join(sorted(STATUSES)))
 
+    lines = (ROOT / "data" / "tracker.jsonl").read_text(encoding="utf-8").splitlines()
     ids = set()
-    for i, e in enumerate(data.get("entries", [])):
-        label = e.get("id", f"<entry {i}>")
+    n_entries = 0
+    for n, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        n_entries += 1
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError as err:
+            problems.append(f"line {n}: invalid JSON — {err}")
+            continue
+        label = f"{e.get('id', f'<line {n}>')} (line {n})"
         for field in REQUIRED:
             if field not in e or e[field] in (None, "", []):
                 problems.append(f"{label}: missing/empty field {field}")
@@ -55,8 +66,7 @@ def main() -> int:
         for p in problems:
             print(f"  - {p}")
         return 1
-    n = len(data["entries"])
-    print(f"OK: {n} entries, all fields, statuses, domains and URLs valid.")
+    print(f"OK: {n_entries} entries, all fields, statuses, domains and URLs valid.")
     return 0
 
 

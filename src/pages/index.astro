@@ -1,5 +1,18 @@
 ---
-import tracker from "../../data/tracker.json";
+import { readFileSync } from "node:fs";
+
+// data/tracker.jsonl is the source of truth: one JSON entry per line.
+// Parsed at build time (astro build runs from the project root).
+const ROOT = "data/";
+const meta = JSON.parse(readFileSync(new URL(ROOT + "meta.json", "file://" + process.cwd() + "/"), "utf-8"));
+const tracker = {
+  updated: meta.updated,
+  statuses: meta.statuses,
+  entries: readFileSync(new URL(ROOT + "tracker.jsonl", "file://" + process.cwd() + "/"), "utf-8")
+    .split("\n")
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line)),
+};
 
 const STATUS_LABEL: Record<string, string> = {
   shipped: "shipped",

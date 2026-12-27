@@ -91,9 +91,9 @@ The wave of Rust rewrites generates a lot of headlines and very few receipts. Th
 
 ## Keeping it fresh
 
-`data/tracker.json` is the single source of truth — it feeds the README, the Astro site, and CI. To add or update an entry:
+`data/tracker.jsonl` is the single source of truth — one entry per line, with the status legend in `data/meta.json`. It feeds the README, the Astro site, and CI. To add or update an entry:
 
-1. Edit `data/tracker.json`.
+1. Edit `data/tracker.jsonl` (append a line for a new rewrite).
 2. Run `python3 scripts/validate.py`.
 3. Push. CI regenerates this README automatically, checks every link, and proves the site still builds.
 

@@ -37,8 +37,7 @@ entry does not go in — that bar is the whole point of the tracker.
 
 ## How to add or change an entry
 
-1. Edit `data/tracker.json`. Fill every field; statuses must come from the
-   legend, and `since` is the year the entry reached its current status.
+1. Edit `data/tracker.jsonl` — one JSON object per line, append for new entries.
 2. Run `python3 scripts/validate.py` — it must exit clean.
 3. Run `python3 scripts/build_readme.py` and commit the regenerated `README.md`.
 4. Open a PR with a one-line note on where the claim came from.

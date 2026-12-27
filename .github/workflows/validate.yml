@@ -56,8 +56,8 @@ jobs:
           import json, subprocess, sys, time
           from pathlib import Path
 
-          data = json.loads(Path("data/tracker.json").read_text())
-          urls = sorted({u for e in data["entries"] for u in [e["repo"], *e["evidence"]]})
+          data = [json.loads(l) for l in Path("data/tracker.jsonl").read_text().splitlines() if l.strip()]
+          urls = sorted({u for e in data for u in [e["repo"], *e["evidence"]]})
           failed = []
           for u in urls:
               r = subprocess.run(
