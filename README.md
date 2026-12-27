@@ -111,6 +111,10 @@ bunx wrangler deploy # serves dist/ as static assets on Cloudflare Workers
 
 PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the evidence bar and the definition of *rewrite* this tracker uses. If a claim changes (a rewrite ships, stalls, or gets reverted), update the entry and cite the new source.
 
+## Design
+
+The site is themed as an industrial patch board — every entry is a riveted metal plate with a rust stain, welded over old metal. Palette, texture pipeline and rationale: [DESIGN.md](DESIGN.md). Textures regenerate with `python3 scripts/generate_textures.py` (deterministic seeds, committed output).
+
 ## License
 
 Data and code: MIT — see [LICENSE](LICENSE). Linked projects keep their own licenses.

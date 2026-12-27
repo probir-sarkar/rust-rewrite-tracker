@@ -129,6 +129,13 @@ def main() -> None:
     "and the definition of *rewrite* this tracker uses. If a claim changes "
     "(a rewrite ships, stalls, or gets reverted), update the entry and cite the new source.")
     lines.append("")
+    lines.append("## Design")
+    lines.append("")
+    lines.append("The site is themed as an industrial patch board — every entry is a "
+    "riveted metal plate with a rust stain, welded over old metal. Palette, texture "
+    "pipeline and rationale: [DESIGN.md](DESIGN.md). Textures regenerate with "
+    "`python3 scripts/generate_textures.py` (deterministic seeds, committed output).")
+    lines.append("")
     lines.append("## License")
     lines.append("")
     lines.append("Data and code: MIT — see [LICENSE](LICENSE). Linked projects keep their own licenses.")

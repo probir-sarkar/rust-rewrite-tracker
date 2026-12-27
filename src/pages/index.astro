@@ -9,11 +9,11 @@ const STATUS_LABEL: Record<string, string> = {
   community: "community",
 };
 const STATUS_COLOR: Record<string, string> = {
-  shipped: "#1a7f4b",
-  production: "#1f6feb",
-  partial: "#9a6700",
-  "in-progress": "#8250df",
-  community: "#57606a",
+  shipped: "#4f9a83",
+  production: "#d1551e",
+  partial: "#c98a2d",
+  "in-progress": "#7a93c4",
+  community: "#8a8378",
 };
 const DOMAIN_TITLES: Record<string, string> = {
   os: "Operating systems, distros and desktops",
@@ -36,6 +36,8 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
     .filter((e) => e.domain === domain)
     .sort((a, b) => b.since - a.since || a.name.toLowerCase().localeCompare(b.name.toLowerCase())),
 })).filter((s) => s.entries.length > 0);
+
+const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust-3.svg", "/textures/rust-4.svg"];
 ---
 
 <!doctype html>
@@ -50,14 +52,24 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
     />
   </head>
   <body>
+    <div class="backdrop" aria-hidden="true">
+      <img class="tool gear" src="/textures/gear.svg" alt="" />
+      <img class="tool wrench" src="/textures/wrench.svg" alt="" />
+      <img class="tool bolt-a" src="/textures/bolt.svg" alt="" />
+      <img class="tool bolt-b" src="/textures/bolt.svg" alt="" />
+      <div class="stain stain-a"></div>
+      <div class="stain stain-b"></div>
+      <div class="stain stain-patina"></div>
+    </div>
+
     <header>
-      <h1>Rust Rewrite Tracker</h1>
-      <p class="tagline">Real software being rewritten in Rust — with the receipts for every claim.</p>
+      <p class="plate-no">RRT · OXIDE SERIES · {tracker.updated}</p>
+      <h1>Rust Rewrite<br />Tracker</h1>
+      <p class="tagline">Every entry on this board is a patch welded over old metal — a real piece of software being rewritten in Rust. Rivets included. Excuses not.</p>
+      <img class="seam" src="/textures/crack-1.svg" alt="" />
       <p class="stats">
-        {total} tracked rewrites ·
-        <a href="https://github.com/probir-sarkar/rust-rewrite-tracker" target="_blank" rel="noopener"
-          >source &amp; data on GitHub</a
-        >
+        {total} patches on the board ·
+        <a href="https://github.com/probir-sarkar/rust-rewrite-tracker" target="_blank" rel="noopener">source &amp; data on GitHub</a>
       </p>
       <div class="filters" id="filters">
         <button class="filter active" data-filter="all">all <span class="n">{total}</span></button>
@@ -74,8 +86,12 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
         <section id={section.domain}>
           <h2>{section.title}</h2>
           <div class="grid">
-            {section.entries.map((entry) => (
-              <article class="card" data-status={entry.status} data-domain={entry.domain}>
+            {section.entries.map((entry, i) => (
+              <article
+                class:list={["card", `tilt-${i % 2}`, `patch-${i % PATCHES.length}`]}
+                data-status={entry.status}
+                data-domain={entry.domain}
+              >
                 <div class="card-head">
                   <h3>{entry.name}</h3>
                   <span class="pill" style={`--c:${STATUS_COLOR[entry.status]}`}>
@@ -87,8 +103,8 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
                 <p class="note">{entry.note}</p>
                 <p class="links">
                   <a href={entry.repo} target="_blank" rel="noopener">repository</a>
-                  {entry.evidence.map((url, i) => (
-                    <a href={url} target="_blank" rel="noopener">evidence {i + 1}</a>
+                  {entry.evidence.map((url, j) => (
+                    <a href={url} target="_blank" rel="noopener">evidence {j + 1}</a>
                   ))}
                 </p>
               </article>
@@ -107,25 +123,30 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
         <h2>Status legend</h2>
         <ul>
           {STATUS_ORDER.map((s) => (
-            <li><strong>{s}</strong> — {tracker.statuses[s]}</li>
+            <li><strong style={`color:${STATUS_COLOR[s]}`}>{s}</strong> — {tracker.statuses[s]}</li>
           ))}
         </ul>
         <p class="contribute">
-          Corrections and additions:
+          Found a patch missing from the board?
           <a
             href="https://github.com/probir-sarkar/rust-rewrite-tracker/blob/main/CONTRIBUTING.md"
             target="_blank"
-            rel="noopener">read the evidence bar, then open a PR</a
-          >. Every entry needs a primary source.
+            rel="noopener">read the evidence bar, then weld one on</a
+          >. Every entry needs a primary source — no receipt, no rivets.
         </p>
       </section>
     </main>
 
     <footer>
-      Data: MIT ·
-      <a href="https://github.com/probir-sarkar/rust-rewrite-tracker" target="_blank" rel="noopener"
-        >probir-sarkar/rust-rewrite-tracker</a
-      >
+      <img class="seam" src="/textures/crack-2.svg" alt="" />
+      <p>
+        Data: MIT ·
+        <a href="https://github.com/probir-sarkar/rust-rewrite-tracker" target="_blank" rel="noopener"
+          >probir-sarkar/rust-rewrite-tracker</a
+        > · textures generated by <code>scripts/generate_textures.py</code>, design notes in <a
+          href="https://github.com/probir-sarkar/rust-rewrite-tracker/blob/main/DESIGN.md"
+          target="_blank" rel="noopener">DESIGN.md</a>
+      </p>
     </footer>
 
     <script>
@@ -152,37 +173,157 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
 
 <style is:global>
   :root {
-    --bg: #faf9f6;
-    --ink: #1c1b18;
-    --muted: #6b675f;
-    --line: #e4e1da;
-    --accent: #b7410e;
-    --card: #ffffff;
+    --bg: #171210;
+    --ink: #e8e0d4;
+    --muted: #9a8f80;
+    --line: #35281e;
+    --accent: #d1551e;
+    --plate: #1e1712;
+    --plate-edge: #3d2c1e;
   }
   * {
     box-sizing: border-box;
     margin: 0;
   }
-  body {
-    font: 16px/1.6 Georgia, "Times New Roman", serif;
+  html {
     background: var(--bg);
+  }
+  body {
+    position: relative;
+    font: 16px/1.6 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
     color: var(--ink);
     margin: 0 auto;
     padding: 48px 20px 64px;
     max-width: 880px;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(140, 59, 15, 0.22), transparent 65%),
+      radial-gradient(700px 420px at -10% 30%, rgba(140, 59, 15, 0.13), transparent 60%),
+      radial-gradient(600px 400px at 90% 90%, rgba(79, 154, 131, 0.07), transparent 60%),
+      var(--bg);
   }
-  header h1 {
-    font-size: 2rem;
-    letter-spacing: -0.01em;
+
+  /* ——— backdrop: rusty tools and stains, here and there ——— */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .backdrop .tool,
+  .backdrop .stain {
+    position: absolute;
+  }
+  .tool {
+    opacity: 0.16;
+    filter: saturate(1.15) brightness(0.9);
+  }
+  .gear {
+    width: 430px;
+    right: -120px;
+    top: -60px;
+    transform: rotate(24deg);
+  }
+  .wrench {
+    width: 260px;
+    left: -90px;
+    top: 34%;
+    transform: rotate(-18deg);
+    opacity: 0.13;
+  }
+  .bolt-a {
+    width: 74px;
+    right: 6%;
+    top: 52%;
+    transform: rotate(15deg);
+    opacity: 0.2;
+  }
+  .bolt-b {
+    width: 52px;
+    left: 12%;
+    bottom: 6%;
+    transform: rotate(-40deg);
+    opacity: 0.18;
+  }
+  .stain {
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  .stain-a {
+    width: 340px;
+    height: 260px;
+    left: -80px;
+    top: 420px;
+    background-image: url("/textures/rust-2.svg");
+    opacity: 0.35;
+    filter: blur(1px);
+    transform: rotate(9deg);
+  }
+  .stain-b {
+    width: 380px;
+    height: 260px;
+    right: -110px;
+    bottom: 180px;
+    background-image: url("/textures/rust-4.svg");
+    opacity: 0.3;
+    transform: rotate(-7deg);
+  }
+  .stain-patina {
+    width: 260px;
+    height: 180px;
+    right: 4%;
+    top: 300px;
+    background-image: url("/textures/patina-1.svg");
+    opacity: 0.16;
+    transform: rotate(4deg);
+  }
+
+  header,
+  main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ——— header: stencil plate with rust-filled type ——— */
+  .plate-no {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-family: "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    font-weight: 900;
+    font-stretch: condensed;
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-top: 12px;
+    background: linear-gradient(rgba(21, 12, 6, 0.35), rgba(21, 12, 6, 0.35)),
+      url("/textures/rust-3.svg") center / cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 1px rgba(0, 0, 0, 0.6));
   }
   .tagline {
+    margin-top: 16px;
+    max-width: 60ch;
     color: var(--muted);
-    margin-top: 4px;
-    font-style: italic;
+    font-family: Georgia, serif;
+    font-size: 1.02rem;
+  }
+  .seam {
+    display: block;
+    width: min(420px, 90%);
+    height: auto;
+    margin-top: 18px;
+    opacity: 0.9;
   }
   .stats {
-    margin-top: 10px;
-    font-family: ui-monospace, monospace;
+    margin-top: 14px;
     font-size: 0.85rem;
   }
   .stats a,
@@ -190,50 +331,138 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
   footer a {
     color: var(--accent);
   }
+
+  /* ——— filters: stamped metal chips ——— */
   .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 20px;
   }
   .filter {
-    font: 13px ui-monospace, monospace;
-    padding: 5px 12px;
+    font: 12px ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
     cursor: pointer;
-    border: 1px solid var(--line);
-    background: var(--card);
     color: var(--ink);
-    border-radius: 999px;
+    background: linear-gradient(#241b14, #1a130e);
+    border: 1px solid var(--line);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   }
   .filter .n {
     color: var(--muted);
   }
   .filter.active {
-    border-color: var(--c, var(--accent));
     color: var(--c, var(--accent));
-    font-weight: 600;
+    border-color: var(--c, var(--accent));
+    background: linear-gradient(rgba(209, 85, 30, 0.14), rgba(209, 85, 30, 0.05));
+    font-weight: 700;
   }
+  .filter:hover {
+    border-color: var(--c, var(--accent));
+  }
+
   main section {
-    margin-top: 44px;
+    margin-top: 48px;
   }
   h2 {
-    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
-    margin-bottom: 16px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 18px;
   }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 10px;
+    background: url("/textures/crack-1.svg") left center / auto 10px repeat-x;
+    opacity: 0.55;
+  }
+
+  /* ——— cards: riveted metal patches slapped on the board ——— */
   .grid {
     display: grid;
-    gap: 14px;
+    gap: 18px;
   }
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 16px 18px;
+    position: relative;
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.045), transparent 30%),
+      linear-gradient(#221a13, #191310);
+    border: 1px solid var(--plate-edge);
+    border-left: 4px solid #4a2c14;
+    padding: 18px 20px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
+  .tilt-0 {
+    transform: rotate(-0.4deg);
+  }
+  .tilt-1 {
+    transform: rotate(0.35deg);
+  }
+  .card:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  /* rivets in the corners */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px),
+      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px),
+      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px),
+      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px);
+    background-repeat: no-repeat;
+    background-position:
+      8px 8px,
+      calc(100% - 20px) 8px,
+      8px calc(100% - 8px),
+      calc(100% - 24px) calc(100% - 24px);
+    background-size: 7px 7px, 7px 7px, 7px 7px, 7px 7px;
+  }
+  /* a rust patch creeping over one corner — which corner cycles per card */
+  .card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 95px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .patch-0::after {
+    background-image: url("/textures/rust-1.svg");
+    top: -8px;
+    right: -6px;
+  }
+  .patch-1::after {
+    background-image: url("/textures/rust-2.svg");
+    bottom: -10px;
+    left: -8px;
+  }
+  .patch-2::after {
+    background-image: url("/textures/rust-3.svg");
+    top: -6px;
+    left: -10px;
+  }
+  .patch-3::after {
+    background-image: url("/textures/rust-4.svg");
+    bottom: -8px;
+    right: -4px;
+  }
+
   .card-head {
     display: flex;
     justify-content: space-between;
@@ -241,37 +470,42 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
     gap: 12px;
   }
   .card h3 {
-    font-size: 1.05rem;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
   }
   .pill {
-    font: 11px ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
     white-space: nowrap;
     color: var(--c);
     border: 1px solid var(--c);
-    border-radius: 999px;
-    padding: 2px 9px;
+    padding: 3px 10px;
+    clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+    background: rgba(0, 0, 0, 0.35);
   }
   .replaces {
-    margin-top: 6px;
-    font-size: 0.95rem;
+    margin-top: 8px;
+    font-size: 0.92rem;
   }
   .replaces strong {
     color: var(--accent);
   }
   .meta {
     color: var(--muted);
-    font-size: 0.85rem;
-    font-family: ui-monospace, monospace;
-    margin-top: 2px;
+    font-size: 0.8rem;
+    margin-top: 3px;
   }
   .note {
-    margin-top: 8px;
-    font-size: 0.95rem;
+    margin-top: 10px;
+    font-family: Georgia, serif;
+    font-size: 0.98rem;
+    color: #cfc6b8;
   }
   .links {
-    margin-top: 10px;
-    font-family: ui-monospace, monospace;
-    font-size: 0.8rem;
+    margin-top: 12px;
+    font-size: 0.78rem;
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
@@ -279,37 +513,48 @@ const byDomain = DOMAIN_ORDER.map((domain) => ({
   .links a {
     color: var(--muted);
     text-decoration: underline;
+    text-decoration-style: dashed;
     text-underline-offset: 3px;
   }
   .links a:hover {
     color: var(--accent);
   }
+
   #about ul {
-    margin: 10px 0 0 18px;
+    margin: 12px 0 0 18px;
   }
   #about li {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    font-family: Georgia, serif;
   }
   .contribute {
-    margin-top: 16px;
-    font-size: 0.95rem;
+    margin-top: 18px;
+    font-family: Georgia, serif;
   }
+
   footer {
-    margin-top: 56px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-family: ui-monospace, monospace;
-    font-size: 0.8rem;
+    margin-top: 60px;
+    padding-top: 18px;
+    font-size: 0.78rem;
     color: var(--muted);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14130f;
-      --ink: #e8e5de;
-      --muted: #98938a;
-      --line: #2b2925;
-      --card: #1c1a16;
-      --accent: #e06a3c;
+  footer .seam {
+    margin: 0 0 14px;
+    width: min(320px, 80%);
+  }
+  footer code {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .backdrop .tool {
+      opacity: 0.1;
+    }
+    .gear {
+      width: 300px;
+    }
+    .card::after {
+      opacity: 0.35;
     }
   }
 </style>
