@@ -22,11 +22,11 @@ const STATUS_LABEL: Record<string, string> = {
   community: "community",
 };
 const STATUS_COLOR: Record<string, string> = {
-  shipped: "#4f9a83",
-  production: "#d1551e",
-  partial: "#c98a2d",
-  "in-progress": "#7a93c4",
-  community: "#8a8378",
+  shipped: "#1e6f52",
+  production: "#b7410e",
+  partial: "#9a6a00",
+  "in-progress": "#4a6da3",
+  community: "#6f6354",
 };
 const DOMAIN_TITLES: Record<string, string> = {
   os: "Operating systems, distros and desktops",
@@ -186,13 +186,13 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
 
 <style is:global>
   :root {
-    --bg: #171210;
-    --ink: #e8e0d4;
-    --muted: #9a8f80;
-    --line: #35281e;
-    --accent: #d1551e;
-    --plate: #1e1712;
-    --plate-edge: #3d2c1e;
+    --bg: #f1e9dd;
+    --ink: #241a12;
+    --muted: #6f6354;
+    --line: #d9cdb9;
+    --accent: #a63c0a;
+    --plate: #faf4ea;
+    --plate-edge: #cbb99e;
   }
   * {
     box-sizing: border-box;
@@ -209,9 +209,9 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     padding: 48px 20px 64px;
     max-width: 880px;
     background:
-      radial-gradient(900px 500px at 85% -5%, rgba(140, 59, 15, 0.22), transparent 65%),
-      radial-gradient(700px 420px at -10% 30%, rgba(140, 59, 15, 0.13), transparent 60%),
-      radial-gradient(600px 400px at 90% 90%, rgba(79, 154, 131, 0.07), transparent 60%),
+      radial-gradient(900px 500px at 85% -5%, rgba(184, 92, 28, 0.14), transparent 65%),
+      radial-gradient(700px 420px at -10% 30%, rgba(184, 92, 28, 0.09), transparent 60%),
+      radial-gradient(600px 400px at 90% 90%, rgba(30, 111, 82, 0.06), transparent 60%),
       var(--bg);
   }
 
@@ -228,8 +228,8 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     position: absolute;
   }
   .tool {
-    opacity: 0.16;
-    filter: saturate(1.15) brightness(0.9);
+    opacity: 0.2;
+    filter: saturate(1.2);
   }
   .gear {
     width: 430px;
@@ -242,25 +242,26 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     left: -90px;
     top: 34%;
     transform: rotate(-18deg);
-    opacity: 0.13;
+    opacity: 0.16;
   }
   .bolt-a {
     width: 74px;
     right: 6%;
     top: 52%;
     transform: rotate(15deg);
-    opacity: 0.2;
+    opacity: 0.24;
   }
   .bolt-b {
     width: 52px;
     left: 12%;
     bottom: 6%;
     transform: rotate(-40deg);
-    opacity: 0.18;
+    opacity: 0.22;
   }
   .stain {
     background-size: contain;
     background-repeat: no-repeat;
+    mix-blend-mode: multiply;
   }
   .stain-a {
     width: 340px;
@@ -268,8 +269,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     left: -80px;
     top: 420px;
     background-image: url("/textures/rust-2.svg");
-    opacity: 0.35;
-    filter: blur(1px);
+    opacity: 0.4;
     transform: rotate(9deg);
   }
   .stain-b {
@@ -278,7 +278,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     right: -110px;
     bottom: 180px;
     background-image: url("/textures/rust-4.svg");
-    opacity: 0.3;
+    opacity: 0.34;
     transform: rotate(-7deg);
   }
   .stain-patina {
@@ -287,7 +287,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     right: 4%;
     top: 300px;
     background-image: url("/textures/patina-1.svg");
-    opacity: 0.16;
+    opacity: 0.2;
     transform: rotate(4deg);
   }
 
@@ -314,12 +314,12 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     text-transform: uppercase;
     letter-spacing: 0.01em;
     margin-top: 12px;
-    background: linear-gradient(rgba(21, 12, 6, 0.35), rgba(21, 12, 6, 0.35)),
+    background: linear-gradient(rgba(36, 26, 18, 0.18), rgba(36, 26, 18, 0.28)),
       url("/textures/rust-3.svg") center / cover;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 1px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.5));
   }
   .tagline {
     margin-top: 16px;
@@ -359,7 +359,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     padding: 6px 14px;
     cursor: pointer;
     color: var(--ink);
-    background: linear-gradient(#241b14, #1a130e);
+    background: linear-gradient(#fbf5eb, #f0e7d8);
     border: 1px solid var(--line);
     clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   }
@@ -369,7 +369,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
   .filter.active {
     color: var(--c, var(--accent));
     border-color: var(--c, var(--accent));
-    background: linear-gradient(rgba(209, 85, 30, 0.14), rgba(209, 85, 30, 0.05));
+    background: linear-gradient(rgba(166, 60, 10, 0.1), rgba(166, 60, 10, 0.04));
     font-weight: 700;
   }
   .filter:hover {
@@ -394,7 +394,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     flex: 1;
     height: 10px;
     background: url("/textures/crack-1.svg") left center / auto 10px repeat-x;
-    opacity: 0.55;
+    opacity: 0.5;
   }
 
   /* ——— cards: riveted metal patches slapped on the board ——— */
@@ -405,13 +405,13 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
   .card {
     position: relative;
     background:
-      linear-gradient(160deg, rgba(255, 255, 255, 0.045), transparent 30%),
-      linear-gradient(#221a13, #191310);
+      linear-gradient(160deg, rgba(255, 255, 255, 0.7), transparent 40%),
+      linear-gradient(#fbf5eb, #f3ebdd);
     border: 1px solid var(--plate-edge);
-    border-left: 4px solid #4a2c14;
+    border-left: 4px solid #8a5a34;
     padding: 18px 20px;
     clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 14px rgba(70, 40, 15, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
   .tilt-0 {
@@ -422,7 +422,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
   }
   .card:hover {
     transform: rotate(0deg) translateY(-2px);
-    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 20px rgba(70, 40, 15, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
   /* rivets in the corners */
   .card::before {
@@ -431,10 +431,10 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     inset: 0;
     pointer-events: none;
     background-image:
-      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px),
-      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px),
-      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px),
-      radial-gradient(circle at 35% 30%, #93704e 0 1.5px, #241a12 3px, transparent 3.5px);
+      radial-gradient(circle at 35% 30%, #f6ead8 0 1.5px, #5b4630 2.5px, transparent 3px),
+      radial-gradient(circle at 35% 30%, #f6ead8 0 1.5px, #5b4630 2.5px, transparent 3px),
+      radial-gradient(circle at 35% 30%, #f6ead8 0 1.5px, #5b4630 2.5px, transparent 3px),
+      radial-gradient(circle at 35% 30%, #f6ead8 0 1.5px, #5b4630 2.5px, transparent 3px);
     background-repeat: no-repeat;
     background-position:
       8px 8px,
@@ -451,8 +451,8 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     height: 95px;
     background-size: contain;
     background-repeat: no-repeat;
-    mix-blend-mode: screen;
-    opacity: 0.55;
+    mix-blend-mode: multiply;
+    opacity: 0.4;
     pointer-events: none;
   }
   .patch-0::after {
@@ -496,7 +496,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     border: 1px solid var(--c);
     padding: 3px 10px;
     clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.45);
   }
   .replaces {
     margin-top: 8px;
@@ -514,7 +514,7 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
     margin-top: 10px;
     font-family: Georgia, serif;
     font-size: 0.98rem;
-    color: #cfc6b8;
+    color: #3d3226;
   }
   .links {
     margin-top: 12px;
@@ -561,13 +561,13 @@ const PATCHES = ["/textures/rust-1.svg", "/textures/rust-2.svg", "/textures/rust
 
   @media (max-width: 640px) {
     .backdrop .tool {
-      opacity: 0.1;
+      opacity: 0.12;
     }
     .gear {
       width: 300px;
     }
     .card::after {
-      opacity: 0.35;
+      opacity: 0.28;
     }
   }
 </style>

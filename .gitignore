@@ -1,5 +1,16 @@
+# dependencies
 node_modules/
+
+# build output
 dist/
-site/
-__pycache__/
 .astro/
+
+# wrangler local state (account cache, tmp)
+.wrangler/
+
+# python
+__pycache__/
+
+# macOS / editor noise
+.DS_Store
+*.log

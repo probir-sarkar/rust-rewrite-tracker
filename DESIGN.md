@@ -24,19 +24,23 @@ page.
 
 | Token | Value | Role |
 |---|---|---|
-| `--bg` | `#171210` | Burnt, darkened steel — the board itself |
-| `--ink` | `#e8e0d4` | Bone-white text, warm not sterile |
-| `--muted` | `#9a8f80` | Dusty labels and metadata |
-| `--accent` | `#d1551e` | Fresh oxide orange — links, replaced-software names |
-| `--plate` / `--plate-edge` | `#1e1712` / `#3d2c1e` | Card metal and its machined edge |
+| `--bg` | `#f1e9dd` | Warm parchment — the board itself, kept light for contrast |
+| `--ink` | `#241a12` | near-black brown text, >13:1 contrast on the board |
+| `--muted` | `#6f6354` | Dusty labels and metadata, AA at body sizes |
+| `--accent` | `#a63c0a` | Deep oxide orange — links, replaced-software names |
+| `--plate` / `--plate-edge` | `#faf4ea` / `#cbb99e` | Card metal and its machined edge |
 
-Status colours are oxide treatments, one hue per state:
+Status colours are darkened oxide treatments, one hue per state, all meeting
+AA contrast on the light plates:
 
-- **shipped** — patina teal `#4f9a83`: the oxide that proves the metal aged well
-- **production** — fresh oxide orange `#d1551e`: still burning hot
-- **partial** — amber `#c98a2d`: surface rust, spreading
-- **in-progress** — steel blue `#7a93c4`: unweathered metal, work in progress
-- **community** — dust grey `#8a8378`: bare metal, no single owner
+- **shipped** — patina green `#1e6f52`: the oxide that proves the metal aged well
+- **production** — deep oxide orange `#b7410e`: still burning hot
+- **partial** — amber ochre `#9a6a00`: surface rust, spreading
+- **in-progress** — steel blue `#4a6da3`: unweathered metal, work in progress
+- **community** — dust grey `#6f6354`: bare metal, no single owner
+
+Rust stains render with `mix-blend-mode: multiply` — on the light board they
+read like rust pressed into paper rather than glowing embers.
 
 ## Textures: generated, deterministic, committed
 
